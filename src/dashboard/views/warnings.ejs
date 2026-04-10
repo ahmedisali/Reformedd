@@ -1,0 +1,69 @@
+<% const title = guild.name + ' - Warnings'; %>
+<%- include('partials/header') %>
+
+<div class="container">
+  <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+    <% if (guild.iconURL()) { %>
+      <img src="<%= guild.iconURL({ size: 64 }) %>" alt="<%= guild.name %>" style="width: 48px; height: 48px; border-radius: 50%;">
+    <% } %>
+    <div>
+      <h1 style="color: #fff; font-size: 1.6rem;"><%= guild.name %></h1>
+      <p style="color: #b0b0b0; font-size: 0.9rem;"><%= guild.memberCount %> members</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <a href="/dashboard/<%= guild.id %>">General</a>
+    <a href="/dashboard/<%= guild.id %>/moderation">Moderation</a>
+    <a href="/dashboard/<%= guild.id %>/warnings" class="active">Warnings</a>
+  </div>
+
+  <% if (success) { %>
+    <div class="alert alert-success"><%= success %></div>
+  <% } %>
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <div class="card">
+    <h2>Warnings (<%= warnings.length %>)</h2>
+
+    <% if (warnings.length === 0) { %>
+      <p style="color: #b0b0b0; text-align: center; padding: 2rem 0;">No warnings found for this server.</p>
+    <% } else { %>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Moderator</th>
+              <th>Reason</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% warnings.forEach(w => { %>
+              <tr>
+                <td>#<%= w.id %></td>
+                <td><code><%= w.user_id %></code></td>
+                <td><code><%= w.moderator_id %></code></td>
+                <td><%= w.reason %></td>
+                <td><%= new Date(w.created_at).toLocaleDateString() %></td>
+                <td>
+                  <form method="POST" action="/dashboard/<%= guild.id %>/warnings/delete" style="display: inline;" onsubmit="return confirm('Delete this warning?');">
+                    <input type="hidden" name="warning_id" value="<%= w.id %>">
+                    <button type="submit" class="btn btn-danger" style="padding: 0.25rem 0.6rem; font-size: 0.8rem;">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

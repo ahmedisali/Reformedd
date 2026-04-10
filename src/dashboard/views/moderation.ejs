@@ -1,0 +1,76 @@
+<% const title = guild.name + ' - Moderation'; %>
+<%- include('partials/header') %>
+
+<div class="container">
+  <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+    <% if (guild.iconURL()) { %>
+      <img src="<%= guild.iconURL({ size: 64 }) %>" alt="<%= guild.name %>" style="width: 48px; height: 48px; border-radius: 50%;">
+    <% } %>
+    <div>
+      <h1 style="color: #fff; font-size: 1.6rem;"><%= guild.name %></h1>
+      <p style="color: #b0b0b0; font-size: 0.9rem;"><%= guild.memberCount %> members</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <a href="/dashboard/<%= guild.id %>">General</a>
+    <a href="/dashboard/<%= guild.id %>/moderation" class="active">Moderation</a>
+    <a href="/dashboard/<%= guild.id %>/warnings">Warnings</a>
+  </div>
+
+  <% if (success) { %>
+    <div class="alert alert-success"><%= success %></div>
+  <% } %>
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/dashboard/<%= guild.id %>/moderation">
+
+    <!-- Auto-Mod Toggle -->
+    <div class="card">
+      <h2>Auto-Moderation</h2>
+      <div class="form-group" style="display: flex; align-items: center; gap: 1rem;">
+        <label class="toggle" style="margin-bottom: 0;">
+          <input type="checkbox" name="automod_enabled" value="1" <%= config.automod_enabled ? 'checked' : '' %>>
+          <span class="slider"></span>
+        </label>
+        <span>Enable Auto-Moderation</span>
+      </div>
+    </div>
+
+    <!-- Raid Protection -->
+    <div class="card">
+      <h2>Raid Protection</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Raid Threshold (joins to trigger)</label>
+          <input type="number" name="raid_threshold" value="<%= config.raid_threshold || 10 %>" min="2" max="100">
+        </div>
+        <div class="form-group">
+          <label>Raid Interval (seconds)</label>
+          <input type="number" name="raid_interval" value="<%= config.raid_interval || 10 %>" min="5" max="300">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Join Gate (minimum account age in days, 0 = disabled)</label>
+        <input type="number" name="join_gate_days" value="<%= config.join_gate_days || 0 %>" min="0" max="365">
+      </div>
+    </div>
+
+    <!-- Bad Words Filter -->
+    <div class="card">
+      <h2>Bad Words Filter</h2>
+      <p style="color: #b0b0b0; font-size: 0.85rem; margin-bottom: 0.8rem;">Enter one word or phrase per line. These will be automatically deleted when auto-mod is enabled.</p>
+      <div class="form-group">
+        <textarea name="bad_words" rows="8" placeholder="Enter bad words, one per line..."><%= badWords.map(w => w.word).join('\n') %></textarea>
+      </div>
+    </div>
+
+    <div style="text-align: right;">
+      <button type="submit" class="btn btn-primary" style="padding: 0.6rem 2rem; font-size: 1rem;">Save Changes</button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

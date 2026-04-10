@@ -1,0 +1,187 @@
+<% const title = guild.name; %>
+<%- include('partials/header') %>
+
+<div class="container">
+  <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+    <% if (guild.iconURL()) { %>
+      <img src="<%= guild.iconURL({ size: 64 }) %>" alt="<%= guild.name %>" style="width: 48px; height: 48px; border-radius: 50%;">
+    <% } %>
+    <div>
+      <h1 style="color: #fff; font-size: 1.6rem;"><%= guild.name %></h1>
+      <p style="color: #b0b0b0; font-size: 0.9rem;"><%= guild.memberCount %> members</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <a href="/dashboard/<%= guild.id %>" class="active">General</a>
+    <a href="/dashboard/<%= guild.id %>/moderation">Moderation</a>
+    <a href="/dashboard/<%= guild.id %>/warnings">Warnings</a>
+  </div>
+
+  <% if (success) { %>
+    <div class="alert alert-success"><%= success %></div>
+  <% } %>
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/dashboard/<%= guild.id %>">
+
+    <!-- Logging Channels -->
+    <div class="card">
+      <h2>Logging Channels</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>General Log Channel</label>
+          <select name="log_channel">
+            <option value="">None</option>
+            <% channels.forEach(ch => { %>
+              <option value="<%= ch.id %>" <%= config.log_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message Log Channel</label>
+          <select name="message_log_channel">
+            <option value="">None</option>
+            <% channels.forEach(ch => { %>
+              <option value="<%= ch.id %>" <%= config.message_log_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Member Log Channel</label>
+          <select name="member_log_channel">
+            <option value="">None</option>
+            <% channels.forEach(ch => { %>
+              <option value="<%= ch.id %>" <%= config.member_log_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Voice Log Channel</label>
+          <select name="voice_log_channel">
+            <option value="">None</option>
+            <% channels.forEach(ch => { %>
+              <option value="<%= ch.id %>" <%= config.voice_log_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Welcome & Goodbye -->
+    <div class="card">
+      <h2>Welcome &amp; Goodbye</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Welcome Channel</label>
+          <select name="welcome_channel">
+            <option value="">Disabled</option>
+            <% channels.forEach(ch => { %>
+              <option value="<%= ch.id %>" <%= config.welcome_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Goodbye Channel</label>
+          <select name="goodbye_channel">
+            <option value="">Disabled</option>
+            <% channels.forEach(ch => { %>
+              <option value="<%= ch.id %>" <%= config.goodbye_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Welcome Message <span style="color: #666; font-weight: normal;">({user} = mention, {username} = name, {server} = server name, {membercount} = count)</span></label>
+        <textarea name="welcome_message"><%= config.welcome_message || '' %></textarea>
+      </div>
+      <div class="form-group">
+        <label>Goodbye Message</label>
+        <textarea name="goodbye_message"><%= config.goodbye_message || '' %></textarea>
+      </div>
+    </div>
+
+    <!-- Leveling & Starboard -->
+    <div class="card">
+      <h2>Leveling &amp; Starboard</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Level-Up Announcement Channel</label>
+          <select name="levelup_channel">
+            <option value="">Same channel</option>
+            <% channels.forEach(ch => { %>
+              <option value="<%= ch.id %>" <%= config.levelup_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Starboard Channel</label>
+          <select name="starboard_channel">
+            <option value="">Disabled</option>
+            <% channels.forEach(ch => { %>
+              <option value="<%= ch.id %>" <%= config.starboard_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+            <% }); %>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Starboard Threshold</label>
+          <input type="number" name="starboard_threshold" value="<%= config.starboard_threshold || 3 %>" min="1" max="100">
+        </div>
+        <div class="form-group">
+          <label>Auto-Role on Join</label>
+          <select name="autorole_id">
+            <option value="">None</option>
+            <% roles.forEach(r => { %>
+              <option value="<%= r.id %>" <%= config.autorole_id === r.id ? 'selected' : '' %> style="color: <%= r.color %>"><%= r.name %></option>
+            <% }); %>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Boost Messages -->
+    <div class="card">
+      <h2>Boost Messages</h2>
+      <div class="form-group">
+        <label>Boost Announcement Channel</label>
+        <select name="boost_channel">
+          <option value="">Disabled</option>
+          <% channels.forEach(ch => { %>
+            <option value="<%= ch.id %>" <%= config.boost_channel === ch.id ? 'selected' : '' %>>#<%= ch.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Boost Message</label>
+        <textarea name="boost_message"><%= config.boost_message || '' %></textarea>
+      </div>
+    </div>
+
+    <!-- Misc -->
+    <div class="card">
+      <h2>Miscellaneous</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Timezone</label>
+          <input type="text" name="timezone" value="<%= config.timezone || 'UTC' %>" placeholder="UTC">
+        </div>
+        <div class="form-group">
+          <label>Economy Starting Balance</label>
+          <input type="number" name="economy_starting_balance" value="<%= config.economy_starting_balance || 0 %>" min="0">
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: right;">
+      <button type="submit" class="btn btn-primary" style="padding: 0.6rem 2rem; font-size: 1rem;">Save Changes</button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

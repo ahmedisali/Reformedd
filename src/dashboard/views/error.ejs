@@ -1,0 +1,12 @@
+<% const title = 'Error'; %>
+<%- include('partials/header') %>
+
+<div class="container">
+  <div class="card" style="text-align: center; padding: 4rem 2rem;">
+    <h1 style="color: #ed4245; font-size: 2rem; margin-bottom: 1rem;"><%= title %></h1>
+    <p style="color: #b0b0b0; font-size: 1.1rem; margin-bottom: 2rem;"><%= message %></p>
+    <a href="/dashboard" class="btn btn-primary">Back to Dashboard</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,60 @@
+<% const title = 'Home'; %>
+<%- include('partials/header') %>
+
+<div class="container">
+  <div class="hero">
+    <h1><%= client.user.username %></h1>
+    <p>A powerful, feature-rich Discord bot with moderation, leveling, economy, music, games, and more. Manage everything from this dashboard.</p>
+    <div class="hero-buttons">
+      <% if (user) { %>
+        <a href="/dashboard" class="btn btn-primary" style="padding: 0.7rem 2rem; font-size: 1rem;">Open Dashboard</a>
+      <% } else { %>
+        <a href="/auth/login" class="btn btn-primary" style="padding: 0.7rem 2rem; font-size: 1rem;">Login with Discord</a>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value"><%= stats.guilds %></div>
+      <div class="stat-label">Servers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= stats.users.toLocaleString() %></div>
+      <div class="stat-label">Users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value"><%= stats.commands %></div>
+      <div class="stat-label">Commands</div>
+    </div>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <h3>Moderation</h3>
+      <p>Ban, kick, mute, warn, purge, slowmode, lockdown, raid protection, and full mod-log tracking.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Leveling &amp; Economy</h3>
+      <p>XP system, leaderboards, daily rewards, shop, bank, and role rewards for active members.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Music</h3>
+      <p>Play, queue, loop, shuffle, seek, and save playlists. Full music experience for your server.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Fun &amp; Games</h3>
+      <p>Trivia, hangman, tic-tac-toe, Connect 4, Wordle, type racing, and many more mini-games.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Utility</h3>
+      <p>Polls, reminders, tickets, reaction roles, giveaways, embeds, server info, and more tools.</p>
+    </div>
+    <div class="feature-card">
+      <h3>AI Powered</h3>
+      <p>Ask questions, generate images, summarize text, translate, and get code help with AI commands.</p>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

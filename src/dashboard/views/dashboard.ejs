@@ -1,0 +1,47 @@
+<% const title = 'Dashboard'; %>
+<%- include('partials/header') %>
+
+<div class="container">
+  <h1 style="color: #fff; margin-bottom: 0.5rem;">Your Servers</h1>
+  <p style="color: #b0b0b0; margin-bottom: 1.5rem;">Select a server to manage. You can only configure servers where you have the Manage Server permission.</p>
+
+  <div class="guild-grid">
+    <% guilds.forEach(guild => { %>
+      <% if (guild.botIn) { %>
+        <a href="/dashboard/<%= guild.id %>" style="text-decoration: none;">
+          <div class="guild-card">
+            <% if (guild.icon) { %>
+              <img src="<%= guild.icon %>" alt="<%= guild.name %>">
+            <% } else { %>
+              <div class="guild-icon-placeholder"><%= guild.name.charAt(0) %></div>
+            <% } %>
+            <div class="guild-info">
+              <h3><%= guild.name %></h3>
+              <p style="color: #57f287;">Bot active</p>
+            </div>
+          </div>
+        </a>
+      <% } else { %>
+        <div class="guild-card" style="opacity: 0.5;">
+          <% if (guild.icon) { %>
+            <img src="<%= guild.icon %>" alt="<%= guild.name %>">
+          <% } else { %>
+            <div class="guild-icon-placeholder"><%= guild.name.charAt(0) %></div>
+          <% } %>
+          <div class="guild-info">
+            <h3><%= guild.name %></h3>
+            <p>Bot not in server</p>
+          </div>
+        </div>
+      <% } %>
+    <% }); %>
+  </div>
+
+  <% if (guilds.length === 0) { %>
+    <div class="card" style="text-align: center; padding: 3rem;">
+      <p style="color: #b0b0b0;">No servers found where you have manage permissions.</p>
+    </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>
